@@ -7,7 +7,7 @@ The EnOceanConnector converts received data packets using so called factories in
 ![EnOceanConnector-schema](http://www.andreas-tennert.de/images/enoceanconnector/EnOceanConnector_scheme1.png)
 
 ##Use as library
-Instead of creating sub application and factory plugins, it is possible to use the EnOceanConnector as a library. In this case, all necessary functions are available via the class ConnectorFacade. This class initializes all EnOceanConnector resources during its instantiation and offers methods to provide access to them. The methods are as follows:
+Instead of creating sub application and factory plugins, it is possible to use the EnOceanConnector as a library. In this case, all necessary functions are available via the class `ConnectorFacade`. This class initializes all EnOceanConnector resources during its instantiation and offers methods to provide access to them. The methods are as follows:
 
 * `public void addPacketListener( IPacketListener packetListener, Properties properties )`
 * `public void addPacketListener( String id, IPacketListener packetListener, Properties properties )`
@@ -22,9 +22,9 @@ Instead of creating sub application and factory plugins, it is possible to use t
 * `public void startAcquisition()`
 * `public void stopAcquisition()`
 
-In contrast to the framework use case there are a few more possibilities. First of all, instances of IPacketListener can be added and removed. If no ID is specified when such a listener is added, the EnOceanConnector will fall back to using its toString-Method. Packet factories can be used here as well. They can be added and removed via the corresponding methods.
+In contrast to the framework use case there are a few more possibilities. First of all, instances of `IPacketListener` can be added and removed. If no ID is specified when such a listener is added, the EnOceanConnector will fall back to using its `toString`-Method. Packet factories can be used here as well. They can be added and removed via the corresponding methods.
 
-The port listeners belong to the set of new listeners. They listen to changes of available serial ports, that are handed over as a list of strings. That way the application gets for instance an update when the EnOcean transceiver gets connected at program runtime. There are only updates while the sending and receiving of data is deactivated.
+The port listeners belong to the set of new listeners. They listen to changes of available serial ports, that are handed over as a list of strings. That way the application gets an update for instance when the EnOcean transceiver gets connected at program runtime. There are only updates while the sending and receiving of data is deactivated.
 
 The serial port to which the transceiver is connected has to be set with the method `setPort`.
 
